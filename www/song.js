@@ -119,7 +119,7 @@ function chiaki(G, what, value) {
   case "drop": if (G.plat.chiaki === "ready") { G.plat.chiaki = "none"; G.pv++; out(G, { chiaki: "drop" }); tell(G, "Chiaki is taken off this computer."); } return;
   case "pct": if (G.plat.chiaki === "getting") { G.pct = Math.round(value); if (G.page === "chiaki") G.pv++; if (!G.rec && !G.playing && G.pct >= G.told + 25 && G.pct < 100) { G.told = Math.floor(G.pct / 25) * 25; tell(G, "Chiaki: " + G.told + " percent."); } } return;
   case "ready": G.plat.chiaki = "ready"; G.pv++; if (!G.rec) { blip(G, "done"); tell(G, "Chiaki is ready to sing. Choose her at Who sings."); } return;
-  case "bad": G.plat.chiaki = "none"; G.pv++; if (!G.rec) { blip(G, "edge"); tell(G, { room: "There is not enough room on this computer for Chiaki. She needs 1200 megabytes free while she is installed.", sum: "What came was not the real Chiaki, so it was thrown away. Try again later.", runner: "This computer cannot run Chiaki. Your other singers go on working." }[value] || "Chiaki could not be downloaded. Is the internet on? Try again later.", true); } return;
+  case "bad": G.plat.chiaki = "none"; G.pv++; if (!G.rec) { blip(G, "edge"); tell(G, { room: "There is not enough room on this computer for Chiaki. She needs 1200 megabytes free while she is installed.", sum: "What came was not the real Chiaki, so it was thrown away. Try again later.", runner: "This computer cannot run Chiaki yet. On Fedora, install the package python3-onnxruntime, and try again. Your other singers go on working." }[value] || "Chiaki could not be downloaded. Is the internet on? Try again later.", true); } return;
   }
 }
 // ---- The lyrics

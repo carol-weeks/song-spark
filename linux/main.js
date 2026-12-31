@@ -231,7 +231,7 @@ class Win {
         // The microphone is on. Now the beep, or the band.
         if (!T.started) { T.started = 1; if (T.song) this.sounds.play(0); else { this.sounds.ui("on"); T.from = this.mic.n + 48000 * 0.35; } return true; }
         if (T.song) { const p = this.sounds.cur && this.sounds.cur.going ? this.sounds.position() : 0; if (p > 0.3) T.at.push(this.mic.n / 48000 - p); else if (!this.sounds.ok && late > 3) { T.tick = 0; this.answer(T, { why: "mic" }); return false; } return true; }
-        if (this.mic.n > T.from) { const r = T.ear.feed(this.mic.n - x.length >= T.from ? x : x.subarray(x.length - Math.round(this.mic.n - T.from))); if (r) { T.tick = 0; if (r === "done") this.sounds.ui("off"); this.finish(true); return false; } } return true;
+        if (this.mic.n > T.from) { const r = T.ear.feed(this.mic.n - x.length >= T.from ? x : x.subarray(x.length - Math.round(this.mic.n - T.from))); if (r) { T.tick = 0; if (r === "done") { this.sounds.ui("off"); this.finish(true); } else this.answer(T, { ok: false }); return false; } } return true;
       });
     };
     if (!q.text) { go(); return; } this.status(q.text); this.spoken.push(q.text);

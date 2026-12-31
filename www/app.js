@@ -83,7 +83,7 @@ async function record(q) {
   T.wait = setTimeout(() => { if (here() && !m.n) answer(T, { why: "mic" }); }, 5000);
   m.heard = x => {
     if (!here()) return; if (!T.on) { T.on = true; if (T.song) { playSong(0); T.at = player.cur.t0 + (ac.outputLatency || ac.baseLatency || 0) + 0.02 - m.t0; } else { playUi("on"); T.from = m.n / ac.sampleRate + 0.35; } return; }
-    if (T.song || m.n / ac.sampleRate < T.from) return; const r = T.ear.feed(ac.sampleRate === 48000 ? x : SSN.resample(x, ac.sampleRate, 48000)); if (r) { m.heard = null; if (r === "done") playUi("off"); setTimeout(() => { if (here()) finish(true); }, 0); }
+    if (T.song || m.n / ac.sampleRate < T.from) return; const r = T.ear.feed(ac.sampleRate === 48000 ? x : SSN.resample(x, ac.sampleRate, 48000)); if (r) { m.heard = null; if (r === "done") playUi("off"); setTimeout(() => { if (here()) { if (r === "done") finish(true); else answer(T, { ok: false }); } }, 0); }
   };
 }
 function finish(keep) {

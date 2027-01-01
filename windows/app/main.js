@@ -29,7 +29,7 @@ const methods = {
   clipWrite: async a => { await clipboard.writeText(String(a.text || "").slice(0, 20000)); return true; },
   // Saves in Music, Melody Sparkler. A file that is there already is never replaced.
   save: a => {
-    const m = /^([\w -]{1,60})\.(wav|mid|txt)$/.exec(a.name || ""); if (!m || !(a.bytes instanceof Uint8Array)) throw new Error("bad file");
+    const m = /^([\w -]{1,60})\.(wav|flac|mid|txt)$/.exec(a.name || ""); if (!m || !(a.bytes instanceof Uint8Array)) throw new Error("bad file");
     const dir = path.join(app.getPath("music"), "Melody Sparkler"); fs.mkdirSync(dir, { recursive: true });
     let file = a.name; for (let i = 2; fs.existsSync(path.join(dir, file)); i++) file = m[1] + " " + i + "." + m[2];
     fs.writeFileSync(path.join(dir, file), a.bytes, { flag: "wx" }); return file;

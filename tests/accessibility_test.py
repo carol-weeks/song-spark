@@ -93,7 +93,7 @@ if 'b' in PART:
         settle(0.2)
         if "Making" not in names() and "Music" not in names(): break
     must(names().startswith("One two three four"), "the song page: " + names()); must(heard and "Stop" in heard[-1][1], "the focus is on Stop: %s" % heard); heard.clear(); settle(1.5); must(not heard, "nothing jumps while it plays: %s" % heard); press("p", 0.6); tabs("Song")
-    for k, t in (("s", "Save"),): press(k, 0.8); must(t in names(), names()); tabs("Save"); press("Escape", 0.6)
+    for k, t in (("s", "Download"),): press(k, 0.8); must(t in names(), names()); tabs("Download"); press("Escape", 0.6)
 else:
     press("m", 0.8)
     heard.clear(); x("key", "p"); 

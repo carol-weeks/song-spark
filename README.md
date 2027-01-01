@@ -55,6 +55,10 @@ large collection, of a few thousand songs, does not fit in the phone's own backu
   track, download it as a WAV file or as a smaller FLAC file, download all of them on a computer, open its lyrics and music, or delete it. A song you change and make again is a new track, so you
   can compare. The sound is packed as FLAC, without loss at 16 bits; a song of 3 minutes takes about 20 megabytes. You can turn
   this off in the settings. Songs that you finished before version 2.0.0 get a track when you make them again.
+- **Links**: C copies a link to a song, for a message or an email. Whoever opens it gets a web page that makes the same song and
+  plays it, without the app. The words and the tune are inside the link; the song is not uploaded, but everyone with the link can
+  read and hear it. Your recorded voice does not go along, and Chiaki does not sing on the web page. A link can also be pasted
+  in the app, on the page Song links.
 - **Your progress**: everything is saved by itself. Control S, or the button Save my progress, saves it now and says that it
   worked. When you open the app again, the first button goes on where you were. A finished song is not made again: it plays at once.
 - **Sign in**: you can make an account with a name and a password. Nobody has to. The songs you have go with the first account.

@@ -26,7 +26,7 @@ ipcMain.on("reader", e => { e.returnValue = app.accessibilitySupportEnabled; });
 ipcMain.on("test", e => { e.returnValue = TEST; });
 const methods = {
   quit: () => { app.quit(); return true; },
-  clipWrite: async a => { await clipboard.writeText(String(a.text || "").slice(0, 20000)); return true; },
+  clipWrite: async a => { await clipboard.writeText(String(a.text || "").slice(0, 60000)); return true; },
   // Saves in Music, Melody Sparkler. A file that is there already is never replaced.
   save: a => {
     const m = /^([\w -]{1,60})\.(wav|flac|mid|txt)$/.exec(a.name || ""); if (!m || !(a.bytes instanceof Uint8Array)) throw new Error("bad file");
